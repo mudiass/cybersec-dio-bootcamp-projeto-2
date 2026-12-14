@@ -26,8 +26,8 @@ O projeto faz parte dos desafios práticos da formação **Cibersegurança do Ze
 | Tecnologia | Finalidade |
 |---|---|
 | Python 3 | Linguagem utilizada nos experimentos. |
-| Cryptography (Fernet) | Criptografia e descriptografia de arquivos de teste. |
-| pynput | Estudo de eventos de teclado em ambiente consentido. |
+| Cryptography (Fernet) | Criptografia e descriptografia de dados ficticios em memoria. |
+| Eventos simulados | Demonstração de conceitos de captura sem acessar o teclado real. |
 | smtplib | Estudo do funcionamento do envio de e-mails. |
 | Visual Studio Code | Ambiente de desenvolvimento. |
 | Git e GitHub | Versionamento e documentação do projeto. |
@@ -39,25 +39,24 @@ O projeto faz parte dos desafios práticos da formação **Cibersegurança do Ze
 O primeiro experimento aborda o funcionamento de um ransomware, malware que utiliza mecanismos de criptografia para impedir o acesso aos arquivos de uma vítima e, em ataques reais, pode exigir pagamento para sua recuperação.
 
 **Objetivos:**
-- Criar arquivos fictícios para testes.
+- Criar dados fictícios para testes.
 - Compreender o funcionamento da criptografia simétrica.
 - Utilizar a biblioteca Cryptography (Fernet).
-- Implementar um processo de criptografia e recuperação dos arquivos.
+- Demonstrar criptografia e recuperação de dados em memória.
 - Entender como funciona uma mensagem de resgate em ataques de ransomware.
 
 **Atividades previstas:**
-- Criação de diretório isolado para os arquivos de teste.
-- Geração de arquivos fictícios.
+- Geração de conteúdo fictício em memória.
 - Simulação de criptografia.
 - Descriptografia utilizando a chave correspondente.
 - Análise dos riscos relacionados à perda de acesso aos dados.
 
 **Resultados:**
-- Status: [A realizar]
+- Status: Implementado para fins didaticos
 - Biblioteca: Cryptography (Fernet).
 - Evidências: `images/ransomware/`
 
-> ⚠️ A simulação utilizará exclusivamente arquivos fictícios em um diretório de laboratório. Não serão implementados mecanismos de propagação, persistência ou destruição de dados.
+> ⚠️ A simulação usa somente dados fictícios em memória; não acessa nem altera arquivos do sistema.
 
 ### 2. Keylogger Simulado
 
@@ -66,25 +65,24 @@ O segundo experimento tem como objetivo compreender o funcionamento de um Keylog
 Em ataques reais, essa técnica pode ser utilizada para capturar informações sensíveis, como credenciais e dados pessoais, sem o conhecimento do usuário.
 
 **Objetivos:**
-- Entender o funcionamento de eventos de teclado.
-- Conhecer a biblioteca pynput.
+- Entender conceitualmente o funcionamento de eventos de teclado.
+- Compreender conceitualmente eventos de teclado sem instalar hooks.
 - Estudar os riscos relacionados à captura de informações.
 - Compreender como dados digitados podem ser expostos.
 - Identificar formas de detectar e prevenir esse tipo de ameaça.
 
 **Atividades previstas:**
-- Estudo da biblioteca pynput.
-- Simulação de captura de teclas com consentimento explícito.
-- Registro de entradas fictícias em arquivo local.
+- Simulação de eventos de teclado inteiramente fictícios.
+- Registro local de uma sequência de demonstração predefinida.
 - Análise dos riscos de exposição de informações.
 - Estudo dos mecanismos de detecção e prevenção.
 
 **Resultados:**
-- Status: [A realizar]
-- Biblioteca: pynput.
+- Status: Implementado para fins didaticos
+- Biblioteca: eventos simulados, sem captura real.
 - Evidências: `images/keylogger/`
 
-> ⚠️ A demonstração será executada de forma visível e consentida, sem captura oculta, inicialização automática ou transmissão de informações pessoais.
+> ⚠️ A demonstração não instala hooks nem captura entradas reais. Ela registra apenas uma sequência fictícia predefinida.
 
 ### 3. Estudo de Envio de E-mails com Python
 
@@ -97,7 +95,7 @@ Como complemento ao desafio, será estudado o funcionamento da biblioteca smtpli
 - Compreender a importância da proteção de credenciais e informações.
 
 **Resultados:**
-- Status: [A realizar]
+- Status: Implementado para fins didaticos
 - Biblioteca: smtplib.
 - Evidências: `images/email/`
 
@@ -178,6 +176,16 @@ Através dos experimentos com Python, será possível explorar conceitos de crip
 Mais do que reproduzir comportamentos de ameaças digitais, o objetivo é desenvolver uma visão defensiva, compreendendo os riscos e identificando estratégias para proteger sistemas, aplicações e dados.
 
 **Status do projeto:** Em desenvolvimento.
+
+## Executar os testes
+
+```powershell
+py -m pip install -r requirements.txt
+py -m unittest discover -s tests -v
+```
+
+Os testes de criptografia usam somente dados em memoria; os eventos de teclado
+sao ficticios e o envio SMTP e simulado.
 
 ## 👨‍💻 Autor
 
